@@ -1,0 +1,14 @@
+.gradle/
+build/
+bin/
+logs/
+run/
+versions/*/build/
+versions/*/bin/
+versions/*/logs/
+versions/*/run/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+AGENT_PROGRESS.md

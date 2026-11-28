@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "weather_included",
+  "version": "${version}",
+  "name": "Weather Included",
+  "description": "Modular weather & survival HUD widget and atmospheric dashboard with 65 biome icons, 8 moon phases, phantom timer, drag-and-drop HUD editor, 7 INCLUDED themes, and optional server forecast.",
+  "authors": [
+    "DustGalaxy"
+  ],
+  "contact": {
+    "homepage": "https://github.com/DustGalaxy/WeatherIncluded",
+    "sources": "https://github.com/DustGalaxy/WeatherIncluded",
+    "issues": "https://github.com/DustGalaxy/WeatherIncluded/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/weather_included/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.weatherincluded.WeatherIncludedMod"
+    ],
+    "client": [
+      "com.weatherincluded.client.WeatherIncludedClientMod"
+    ],
+    "modmenu": [
+      "com.weatherincluded.client.compat.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "${mc_dep}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

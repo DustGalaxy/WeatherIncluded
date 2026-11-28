@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "weather_included-gametest",
+  "version": "1.0.0",
+  "name": "Weather Included GameTests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.weatherincluded.gametest.WeatherIncludedClientGameTest"
+    ]
+  },
+  "depends": {
+    "weather_included": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
