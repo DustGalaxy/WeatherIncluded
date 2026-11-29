@@ -25,14 +25,18 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 			singleplayer.getConnection().waitForChunksRender();
 
 			context.runOnClient(mc -> {
+				mc.getWindow().setWindowed(1280, 720);
+				mc.options.guiScale().set(3);
+				mc.resizeGui();
 				ModConfig cfg = WeatherIncludedClientMod.config();
 				cfg.resetToDefaults();
 				WeatherIncludedClientMod.applyAndSaveTheme(UiTheme.DARK_SLATE);
 			});
+			context.waitTicks(4);
 
 			// 1. Default FORECAST_CHIPS preset on Dark Slate
 			context.waitTicks(12);
-			context.takeScreenshot("01-hud-forecast-chips");
+			captureClean(context, "01-hud-forecast-chips");
 
 			// 2. COMPACT_BADGE preset with server rain forecast active
 			singleplayer.getServer().runOnServer(server ->
@@ -43,7 +47,7 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 				WeatherIncludedClientMod.configManager().save();
 			});
 			context.waitTicks(8);
-			context.takeScreenshot("02-hud-compact-badge");
+			captureClean(context, "02-hud-compact-badge");
 
 			// 3. HYBRID_PILL on LIGHT_PAPER to verify dark icon outlines & single-row divider spacing
 			context.runOnClient(mc -> {
@@ -51,7 +55,7 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 				WeatherIncludedClientMod.applyAndSaveTheme(UiTheme.LIGHT_PAPER);
 			});
 			context.waitTicks(4);
-			context.takeScreenshot("03-hud-hybrid-pill-light");
+			captureClean(context, "03-hud-hybrid-pill-light");
 
 			// 4. Open Draft C Atmospheric Split Weather App (Dark Slate)
 			context.runOnClient(mc -> {
@@ -66,12 +70,12 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 			int guiScale = context.computeOnClient(mc -> mc.getWindow().getGuiScale());
 			input.setCursorPos(10.0 * guiScale, 10.0 * guiScale);
 			context.waitTicks(2);
-			context.takeScreenshot("04-dashboard-split-dark-slate");
+			captureClean(context, "04-dashboard-split-dark-slate");
 
 			// 5. Switch Draft C Dashboard to Classic MC theme
 			context.runOnClient(mc -> WeatherIncludedClientMod.applyAndSaveTheme(UiTheme.CLASSIC_MC));
 			context.waitTicks(2);
-			context.takeScreenshot("05-dashboard-split-classic-mc");
+			captureClean(context, "05-dashboard-split-classic-mc");
 
 			// 6. Switch to Modular HUD Builder -> Parts & Order tab (Dark Slate)
 			context.runOnClient(mc -> {
@@ -81,7 +85,7 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 				}
 			});
 			context.waitTicks(3);
-			context.takeScreenshot("06-hud-editor-parts-dark-slate");
+			captureClean(context, "06-hud-editor-parts-dark-slate");
 
 			// 7. HUD Builder -> Presets tab on Light Paper with COMPACT_BADGE preview
 			context.runOnClient(mc -> {
@@ -92,7 +96,7 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 				}
 			});
 			context.waitTicks(3);
-			context.takeScreenshot("07-hud-editor-presets-light-paper");
+			captureClean(context, "07-hud-editor-presets-light-paper");
 
 			// Cleanup & close
 			context.runOnClient(mc -> {
@@ -102,5 +106,12 @@ public final class WeatherIncludedClientGameTest implements FabricClientGameTest
 			input.pressKey(InputConstants.KEY_ESCAPE);
 			context.waitTicks(2);
 		}
+	}
+
+	private static void captureClean(ClientGameTestContext context, String name) {
+		context.runOnClient(mc -> mc.gui.toastManager().clear());
+		context.waitTicks(1);
+		context.runOnClient(mc -> mc.gui.toastManager().clear());
+		context.takeScreenshot(name);
 	}
 }
