@@ -46,6 +46,10 @@ Modular Minecraft Fabric mod (**`1.21.1`**, **`1.21.11`**, **`26.3`**) adding a 
 
 Built JARs are written to `versions/<mc_version>/build/libs/weather_included-<mod_version>+<mc_version>.jar`.
 
+## Credits
+
+- Promotional icon and 3D render textures use the **[Trailers Vision](https://modrinth.com/resourcepack/trailers-vision)** resource pack by **DiamondIsntHere** & **Roxtro**, licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## License
 
 [MIT](LICENSE)
